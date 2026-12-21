@@ -1,0 +1,50 @@
+# Чем собирать проект, чтобы pip мог его установить
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+
+# Паспорт проекта
+[project]
+name = "financial-sentiment-service"
+version = "1"
+description = "Sentiment classification API for financial news"
+requires-python = ">=3.12"
+
+
+
+# Без этих библиотек сервис не запустится
+dependencies = [
+    "fastapi[standard]>=0.115",   # веб-фреймворк, вместе с ним ставится uvicorn
+    "pydantic-settings>=2.6",     # чтение настроек из .env
+]
+
+
+
+# Зависимости для разработки, чтобы не тащить в докер-образ.
+# Нужны только на этапе разработки
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",    # запуск тестов
+    "ruff>=0.8",    # проверка и форматирование кода
+]
+
+
+
+# Наш код лежит в папке app
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+
+
+# Настройки Ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*.ipynb"]    # ноутбуки не проверяем
+
+
+
+# Какие проверки включены: ошибки, импорты, устаревший синтаксис
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
