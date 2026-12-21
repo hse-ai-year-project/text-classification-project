@@ -17,6 +17,10 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.115",   # веб-фреймворк, вместе с ним ставится uvicorn
     "pydantic-settings>=2.6",     # чтение настроек из .env
+    "SQLAlchemy>=2.0,<3",
+    "psycopg[binary]>=3.2,<4",
+    "pwdlib[argon2]>=0.2,<1",
+    "PyJWT>=2.10,<3"
 ]
 
 
