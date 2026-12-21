@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 # Выполняется config.py
 from app.core.config import settings  # noqa: F401  (проверяем настройки при запуске)
-from app.routes import auth, forward, health, history, info # Импорт модулей
+from app.routes import auth, forward, health, history, info  # Импорт модулей
 
 app = FastAPI(title="Financial news sentiment", version="1")
 
