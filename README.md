@@ -77,3 +77,47 @@
 - Финальный анализ ошибок и устойчивости
 - Тест на новых примерах
 
+## Вход и история прогнозов
+
+Для входа задайте в `.env` случайный `JWT_SECRET` длиной от 32 байт. Ключ можно создать командой `openssl rand -hex 32`. Сохраните его при перезапуске, чтобы выданные токены продолжили действовать. Срок задаётся в `ACCESS_TOKEN_EXPIRE_MINUTES`, по умолчанию 60 минут.
+
+В [Swagger](http://localhost:8000/docs) откройте `POST /auth/register` и передайте `username` и `password` в JSON. В ответе будут `id` и `username`. Нажмите **Authorize** и введите те же данные. Swagger отправит форму на `POST /auth/token` и добавит токен к запросам.
+
+Для примеров в Bash выполните `POST /auth/token` и вставьте значение `access_token` без префикса `Bearer` при запросе `read`.
+
+```bash
+API=http://localhost:8000
+read -rsp 'Токен: ' TOKEN
+echo
+curl -sS -H "Authorization: Bearer $TOKEN" "$API/history?page=1&page_size=5"
+```
+
+После подключения модели можно отправить заголовок и сверить ответ с первой записью в истории.
+
+```bash
+curl -sS "$API/info"
+curl -sS -X POST "$API/forward" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Company raises its full-year earnings forecast"}'
+curl -sS -H "Authorization: Bearer $TOKEN" "$API/history?page=1&page_size=5"
+```
+
+Сверьте `id` записи с `prediction_id`, текст с исходным заголовком, а метку и версию модели с ответом `/forward`. Прогнозы без токена не входят в личную историю.
+
+Записи отсортированы от новых к старым. Параметр `page_size` принимает значения от 1 до 100, по умолчанию 5. Поле `total` показывает число записей после фильтрации до разбиения на страницы. Пример фильтра по метке и выборки за 21 декабря 2026 года по UTC приведён ниже.
+
+```bash
+curl -sS -H "Authorization: Bearer $TOKEN" "$API/history?label=NEUTRAL"
+PERIOD='date_from=2026-12-21T00:00:00Z&date_to=2026-12-22T00:00:00Z'
+curl -sS -H "Authorization: Bearer $TOKEN" "$API/history?$PERIOD"
+```
+
+Следующая команда удалит прогнозы текущего пользователя за указанный период. Для удаления обязательны обе даты в UTC с `Z`. Начало периода включается, конец исключается. При повторном удалении без новых записей сервер вернёт `{"deleted":0}`.
+
+```bash
+curl -sS -X DELETE -H "Authorization: Bearer $TOKEN" "$API/history?$PERIOD"
+unset TOKEN
+```
+
+Для проверки кода выполните `pytest`, `ruff check .` и `ruff format --check .`.
