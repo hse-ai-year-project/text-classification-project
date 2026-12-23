@@ -20,7 +20,13 @@ dependencies = [
     "SQLAlchemy>=2.0,<3",
     "psycopg[binary]>=3.2,<4",
     "pwdlib[argon2]>=0.2,<1",
-    "PyJWT>=2.10,<3"
+    "PyJWT>=2.10,<3",
+    "scikit-learn>=1.5,<2",
+    "scipy>=1.13,<2", 
+    "joblib>=1.4,<2",
+    "streamlit>=1.40,<2",
+    "requests>=2.32,<3"
+
 ]
 
 
