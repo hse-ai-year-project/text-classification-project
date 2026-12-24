@@ -85,34 +85,42 @@
 Можно попробовать [Streamlit](http://127.0.0.1:8501) или отправить JSON через
 [Swagger](http://127.0.0.1:8000/docs). Для первого прогноза регистрация не нужна.
 
-### Локальная демонстрация с SQLite
+### Запуск в Docker
 
-Нужен Python 3.12. Выполняйте команды из корня репозитория.
-Создайте окружение командой `python -m venv .venv`. В PowerShell активируйте
-его через `.\.venv\Scripts\Activate.ps1`, в Bash на Linux или macOS через
-`source .venv/bin/activate`. Установите зависимости и подготовьте локальную БД.
-Команда создания настроек рассчитана на чистый клон и не перезаписывает существующий `.env`.
+Нужен установленный и запущенный Docker. Выполняйте команды из корня репозитория.
+
+1. Создайте файл настроек:
 
 ```bash
-python -m pip install -e ".[dev]"
-python -c "import secrets; open('.env', 'x').write('DATABASE_URL=sqlite:///.venv/demo.db\nJWT_SECRET=' + secrets.token_hex(32) + '\n')"
-python -c "from app.db.models import Base; from app.db.session import engine; assert engine.dialect.name == 'sqlite'; Base.metadata.create_all(engine)"
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+cp .env.example .env
 ```
 
-Для этой демонстрации таблицы создаются один раз. Файл базы находится в
-`.venv/demo.db` и удалится вместе с окружением. Не добавляйте `.env` в Git.
-
-Во втором терминале активируйте то же окружение и запустите клиент.
+2. Сгенерируйте ключ и вставьте его в `.env` вместо `change-me` в строке `JWT_SECRET`:
 
 ```bash
-python -m streamlit run ui/app.py --server.address 127.0.0.1 --server.port 8501
+openssl rand -hex 32
 ```
+
+3. Запустите сервис:
+
+```bash
+docker compose up --build
+```
+
+Первая сборка занимает несколько минут. Таблицы в базе создаются автоматически.
+
+- Swagger: http://localhost:8000/docs
+- Интерфейс: http://localhost:8501
+- Проверка готовности: http://localhost:8000/health
+
+Остановить сервис: `docker compose down`. Данные сохранятся в томе.
+Если порт занят, поменяйте левое число в `ports` в файле `compose.yaml`.
+
+### Интерфейс
 
 Выберите пример и нажмите **Определить тональность**. Для личной истории
 войдите до отправки заголовка. [Инструкция по интерфейсу](ui/README.md)
-описывает фильтры и удаление. Клиент читает `API_URL` из окружения процесса,
-по умолчанию использует `http://127.0.0.1:8000`.
+описывает фильтры и удаление.
 
 ### Проверка API
 
@@ -160,7 +168,7 @@ curl -sS -X POST http://127.0.0.1:8000/forward \
 Команда `python -m scripts.export_model` заменяет файл модели. После замены
 перезапустите API.
 
-## Вход и история прогнозов
+### Вход и история прогнозов
 
 Для входа задайте в `.env` случайный `JWT_SECRET` длиной от 32 байт. Ключ можно создать командой `openssl rand -hex 32`. Сохраните его при перезапуске, чтобы выданные токены продолжили действовать. Срок задаётся в `ACCESS_TOKEN_EXPIRE_MINUTES`, по умолчанию 60 минут.
 
@@ -203,4 +211,12 @@ curl -sS -X DELETE -H "Authorization: Bearer $TOKEN" "$API/history?$PERIOD"
 unset TOKEN
 ```
 
-Для проверки кода выполните `pytest`, `ruff check .` и `ruff format --check .`.
+### Проверка кода
+
+Нужен Python 3.12 или новее. Выполняйте команды в виртуальном окружении.
+
+```bash
+pip install -e ".[dev]"
+pytest
+ruff check .
+```
