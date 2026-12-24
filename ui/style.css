@@ -1,4 +1,5 @@
-.stApp {background:#f4f7fb;color:#142942;color-scheme:light}
+/* Streamlit задаёт color-scheme. Первая палитра светлая, вторая тёмная. */
+.stApp {background:light-dark(#f4f7fb,#0e1624);color:light-dark(#142942,#e6eefb)}
 [data-testid="stHeader"] {background:transparent}
 .stMainBlockContainer {max-width:820px;padding:3.5rem 1.3rem 2rem}
 .cover {border-radius:22px;padding:32px 36px 36px;color:white;
@@ -8,17 +9,17 @@
 .title {font:700 clamp(25px,4vw,39px)/1.15 Arial;letter-spacing:-1px}
 .sub {margin-top:10px;font:16px/1.5 Arial;color:#d9e8f4}
 .stButton button {border-radius:12px;min-height:44px}
-.stButton button[kind="secondary"] {background:white;color:#184455;border:1px solid #ccdbe4}
-.stButton button[kind="secondary"]:hover {border-color:#008675;color:#007060}
+.stButton button[kind="secondary"] {background:light-dark(white,#19263a);color:light-dark(#184455,#daf5f2);border:1px solid light-dark(#ccdbe4,#43556c)}
+.stButton button[kind="secondary"]:hover {border-color:light-dark(#008675,#64ddc7);color:light-dark(#007060,#74f3d9)}
 .stButton button[kind="primary"] {background:#007566;border:0;color:white;min-height:50px}
 .stButton button[kind="primary"]:hover {background:#005e53}
-.stTextArea textarea {background:white;color:#142942;font-size:17px}
-.stTextArea textarea::placeholder {color:#687a8f}
-.stTextArea label,.stCaptionContainer p,.stExpander {color:#415770}
+.stTextArea textarea {background:light-dark(white,#19263a);color:light-dark(#142942,#e6eefb);font-size:17px}
+.stTextArea textarea::placeholder {color:light-dark(#687a8f,#abbad0)}
+.stTextArea label,.stCaptionContainer p,.stExpander {color:light-dark(#415770,#c0cfe2)}
 .result {display:flex;align-items:center;gap:18px;padding:22px;border-radius:16px}
-.POSITIVE {background:#d6f5ea;color:#006449}
-.NEGATIVE {background:#ffe5e7;color:#a42340}
-.NEUTRAL {background:#e2ebff;color:#244a94}
+.POSITIVE {background:light-dark(#d6f5ea,#123f37);color:light-dark(#006449,#83efce)}
+.NEGATIVE {background:light-dark(#ffe5e7,#492631);color:light-dark(#a42340,#ffabb7)}
+.NEUTRAL {background:light-dark(#e2ebff,#203859);color:light-dark(#244a94,#accbff)}
 .arrow {font:36px Arial}
 .result small {letter-spacing:1.3px;font:600 11px monospace}
 .result b {font-size:26px}
@@ -29,17 +30,17 @@
  .result b {font-size:21px}
  .meta {font-size:12px}
 }
-.scores {background:white;border:1px solid #dfe7ef;border-radius:16px;padding:18px;color:#203852}
+.scores {background:light-dark(white,#19263a);border:1px solid light-dark(#dfe7ef,#354960);border-radius:16px;padding:18px;color:light-dark(#203852,#e1ebf9)}
 .score {display:grid;grid-template-columns:7em 1fr 5em;align-items:center;gap:10px;
  font-size:14px;margin-top:12px}
 .score strong {text-align:right;font-variant-numeric:tabular-nums}
-.track {height:9px;border-radius:8px;background:#edf2f7}
+.track {height:9px;border-radius:8px;background:light-dark(#edf2f7,#364961)}
 .track div {height:100%;border-radius:8px}
-.track .POSITIVE {background:#009879}
-.track .NEGATIVE {background:#de5066}
-.track .NEUTRAL {background:#537cd2}
-.record {background:white;border:1px solid #dfe7ef;border-radius:15px;padding:18px;
- color:#18324a;overflow-wrap:anywhere}
+.track .POSITIVE {background:light-dark(#009879,#49d7ae)}
+.track .NEGATIVE {background:light-dark(#de5066,#ff8294)}
+.track .NEUTRAL {background:light-dark(#537cd2,#88b3ff)}
+.record {background:light-dark(white,#19263a);border:1px solid light-dark(#dfe7ef,#354960);border-radius:15px;padding:18px;
+ color:light-dark(#18324a,#e5edf9);overflow-wrap:anywhere}
 .record span {display:inline-block;padding:4px 10px;border-radius:20px;font:bold 13px Arial}
-.record small {display:inline-block;margin-left:10px;color:#516982}
+.record small {display:inline-block;margin-left:10px;color:light-dark(#516982,#afc1d9)}
 .record div {font-size:16px;line-height:1.45;margin-top:12px}
