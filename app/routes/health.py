@@ -11,7 +11,6 @@ from app.db.session import Database
 from app.ml.predictor import load_model
 from app.schemas.errors import ErrorResponse
 
-
 router = APIRouter(tags=["service"])
 
 
@@ -20,11 +19,12 @@ class HealthResponse(BaseModel):
     status: str
 
 
-@router.get("/health",
-            summary="Готовность сервиса",
-            # Описание ответа 503 для страницы /docs
-            responses={503: {"model": ErrorResponse, "description": "База данных или модель недоступны"}},    
-            )
+@router.get(
+    "/health",
+    summary="Готовность сервиса",
+    # Описание ответа 503 для страницы /docs
+    responses={503: {"model": ErrorResponse, "description": "База данных или модель недоступны"}},
+)
 def health(db: Database) -> HealthResponse:
     """Проверка, что база отвечает и модель загружена."""
 
