@@ -1,0 +1,61 @@
+# Чем собирать проект, чтобы pip мог его установить
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+
+# Паспорт проекта
+[project]
+name = "financial-sentiment-service"
+version = "1"
+description = "Sentiment classification API for financial news"
+requires-python = ">=3.12"
+
+
+
+# Без этих библиотек сервис не запустится
+dependencies = [
+    "fastapi[standard]>=0.115",   # веб-фреймворк, вместе с ним ставится uvicorn
+    "pydantic-settings>=2.6",     # чтение настроек из .env
+    "SQLAlchemy>=2.0,<3",
+    "psycopg[binary]>=3.2,<4",
+    "pwdlib[argon2]>=0.2,<1",
+    "PyJWT>=2.10,<3",
+    "scikit-learn==1.10.0",
+    "scipy>=1.13,<2", 
+    "joblib>=1.4,<2",
+    "streamlit>=1.40,<2",
+    "requests>=2.32,<3",
+    "alembic>=1.14,<2",   # миграции: создают и меняют таблицы
+
+]
+
+
+
+# Зависимости для разработки, чтобы не тащить в докер-образ.
+# Нужны только на этапе разработки
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",    # запуск тестов
+    "ruff>=0.8",    # проверка и форматирование кода
+]
+
+
+
+# Наш код лежит в папке app
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+
+
+# Настройки Ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*.ipynb"]    # ноутбуки не проверяем
+
+
+
+# Какие проверки включены: ошибки, импорты, устаревший синтаксис
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
